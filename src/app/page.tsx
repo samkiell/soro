@@ -2,55 +2,58 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   Shield,
+  ShieldCheck,
   PhoneCall,
   Lock,
-  Bell,
   ArrowRight,
   EyeOff,
   Clock,
+  AlertTriangle,
+  MapPin,
+  Building2,
+  Flame,
+  Activity,
+  CheckCircle2,
+  FileText,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden py-16 sm:py-20 lg:py-28">
-        {/* Full-bleed background image with responsive coverage */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/oau-senate-bg.jpg"
-            alt="Obafemi Awolowo University Campus Senate Building"
-            fill
-            priority
-            className="object-cover object-center"
-            sizes="100vw"
-          />
-          {/* Multi-layer gradient overlays ensuring high text contrast and school brand aesthetics */}
-          <div className="absolute inset-0 bg-gradient-to-r from-brand/95 via-brand/85 to-brand/60" />
-          <div className="absolute inset-0 bg-black/30" />
-        </div>
+    <div className="flex flex-col bg-page-bg">
+      {/* 1. Hero Section */}
+      <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-white via-warm-cream/40 to-warm-cream py-14 sm:py-20 lg:py-24">
+        {/* Subtle geometric grid backdrop */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage: `radial-gradient(#2E1A72 1px, transparent 1px)`,
+            backgroundSize: "24px 24px",
+          }}
+          aria-hidden="true"
+        />
 
-        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
             {/* Left Content Column */}
             <div className="flex flex-col items-start lg:col-span-7">
-              {/* Trust Badge */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-brand/60 px-3.5 py-1 text-xs font-semibold text-gold shadow-sm backdrop-blur-md">
-                <Shield className="h-3.5 w-3.5 text-gold fill-gold/30" />
-                <span>Your safety. Our priority.</span>
+              {/* Institution Trust Badge */}
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gold/10 px-3.5 py-1 text-xs font-semibold text-brand shadow-2xs">
+                <ShieldCheck className="h-4 w-4 text-brand" />
+                <span>Obafemi Awolowo University · Campus Safety Portal</span>
               </div>
 
               {/* Main Headline */}
-              <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Report it.
-                <span className="block text-gold">We&apos;ll handle it.</span>
+              <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-brand sm:text-5xl lg:text-6xl">
+                Report incidents securely.
+                <span className="block text-gold">We take swift action.</span>
               </h1>
 
               {/* Subtext */}
-              <p className="mt-5 max-w-xl text-base text-purple-100 sm:text-lg leading-relaxed">
-                Soro makes it easy to report incidents on campus and get the help you need — fast.
+              <p className="mt-4 max-w-xl text-base text-text-secondary sm:text-lg leading-relaxed">
+                Soro bridges Great Ife students and campus security responders. Log safety issues, hostel hazards, or emergencies in seconds with 100% confidential reporting and real-time investigation tracking.
               </p>
 
               {/* Action Buttons */}
@@ -58,77 +61,121 @@ export default function HomePage() {
                 <Link href="/report/new" className="w-full sm:w-auto">
                   <Button
                     size="lg"
-                    className="w-full bg-gold text-ink font-bold hover:bg-gold-hover shadow-md sm:w-auto"
+                    className="w-full bg-brand text-white font-semibold hover:bg-brand-hover shadow-sm sm:w-auto px-6 h-12"
                   >
                     Report an Incident
+                    <ArrowRight className="ml-2 h-4 w-4 text-gold" />
                   </Button>
                 </Link>
                 <Link href="/emergency" className="w-full sm:w-auto">
                   <Button
                     size="lg"
                     variant="outline"
-                    className="w-full border-white/40 bg-white/10 text-white font-medium hover:bg-white/20 backdrop-blur-md shadow-xs sm:w-auto"
+                    className="w-full border-border bg-white text-brand font-semibold hover:bg-surface-muted shadow-2xs sm:w-auto px-6 h-12"
                   >
-                    View Emergency Contacts
+                    <PhoneCall className="mr-2 h-4 w-4 text-danger" />
+                    Emergency Directory
                   </Button>
                 </Link>
               </div>
 
-              {/* Privacy Indicator */}
-              <div className="mt-6 flex items-center gap-2 text-xs text-purple-200">
-                <Lock className="h-3.5 w-3.5 text-gold" />
-                <span>End-to-end privacy. Anonymous reporting option supported.</span>
+              {/* Privacy & Confidentiality Guarantee */}
+              <div className="mt-6 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-text-muted">
+                <div className="flex items-center gap-1.5">
+                  <Lock className="h-3.5 w-3.5 text-brand" />
+                  <span>End-to-end privacy</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <EyeOff className="h-3.5 w-3.5 text-brand" />
+                  <span>Anonymous option supported</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-success" />
+                  <span>Official audit logs</span>
+                </div>
               </div>
             </div>
 
-            {/* Right Column: Glassmorphic Campus Safety Live Card */}
+            {/* Right Column: Realistic Live Case Tracker Preview */}
             <div className="flex justify-center lg:col-span-5">
-              <div className="w-full max-w-md rounded-2xl border border-white/20 bg-brand/50 p-6 shadow-2xl backdrop-blur-md">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div className="w-full max-w-md rounded-xl border border-border bg-white p-5 sm:p-6 shadow-md transition-shadow hover:shadow-lg">
+                {/* Tracker Card Header */}
+                <div className="flex items-center justify-between border-b border-border pb-4">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gold/20 text-gold border border-gold/40">
-                      <Shield className="h-5 w-5 text-gold" />
+                    <div className="relative flex h-8 w-8 items-center justify-center rounded-md bg-brand text-gold">
+                      <Image
+                        src="/logo.png"
+                        alt="OAU Crest"
+                        width={24}
+                        height={24}
+                        className="object-contain"
+                      />
                     </div>
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-gold">Great Ife</p>
-                      <p className="text-sm font-semibold text-white">Campus Safety System</p>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted">Live Tracking</span>
+                      <p className="text-sm font-bold text-brand">Case #OAU-2026-0814</p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 border border-emerald-500/30">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Live 24/7
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 border border-emerald-200">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    Active Triage
                   </span>
                 </div>
 
-                <div className="mt-5 space-y-3.5 text-xs text-purple-100">
-                  <div className="flex items-start gap-3 rounded-lg bg-white/5 p-3 border border-white/5">
-                    <Clock className="h-4 w-4 shrink-0 text-gold mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-white">Rapid Response Protocol</p>
-                      <p className="mt-0.5 text-purple-200">Security personnel review submissions and coordinate direct response.</p>
+                {/* Progress Stepper */}
+                <div className="mt-4 rounded-lg bg-surface-muted p-3">
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span className="flex items-center gap-1 text-emerald-700">
+                      <CheckCircle2 className="h-3.5 w-3.5" /> Received
+                    </span>
+                    <span className="flex items-center gap-1 text-amber-700">
+                      <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" /> Investigating
+                    </span>
+                    <span className="text-text-muted">Resolved</span>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full rounded-full bg-border overflow-hidden">
+                    <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-emerald-500 to-amber-500" />
+                  </div>
+                </div>
+
+                {/* Incident Detail Preview */}
+                <div className="mt-4 space-y-3 text-xs">
+                  <div className="rounded-md border border-border/70 p-3 bg-white">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-brand">Campus Infrastructure Hazard</span>
+                      <Badge variant="urgencyHigh">High</Badge>
+                    </div>
+                    <p className="mt-1 text-text-secondary">
+                      Faulty high-voltage breaker spark reported near Mozambique Hall quadrangle walkway.
+                    </p>
+                    <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-border/50 text-[11px] text-text-muted">
+                      <span className="flex items-center gap-1">
+                        <MapPin className="h-3 w-3 text-brand" /> Mozambique Hall
+                      </span>
+                      <span className="flex items-center gap-1 font-medium text-brand">
+                        <EyeOff className="h-3 w-3" /> Anonymous Student
+                      </span>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3 rounded-lg bg-white/5 p-3 border border-white/5">
-                    <EyeOff className="h-4 w-4 shrink-0 text-gold mt-0.5" />
+                  {/* Dispatch Update Log */}
+                  <div className="flex items-start gap-2.5 rounded-md bg-amber-50/60 border border-amber-200/70 p-2.5 text-amber-950">
+                    <Clock className="h-4 w-4 shrink-0 text-amber-700 mt-0.5" />
                     <div>
-                      <p className="font-semibold text-white">Confidential & Anonymous</p>
-                      <p className="mt-0.5 text-purple-200">Submit sensitive reports with reporter identity protected.</p>
+                      <p className="font-semibold text-amber-900 text-[11px]">Security Dispatcher Update</p>
+                      <p className="mt-0.5 text-[11px] text-amber-800 leading-tight">
+                        Maintenance unit and security personnel on site for isolation and perimeter protection.
+                      </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                  <div>
-                    <span className="text-[11px] font-semibold text-purple-200 block">Active fire or rescue hazard?</span>
-                    <span className="text-[10px] text-amber-300 font-medium">OAU Fire Service only (not general emergency)</span>
-                  </div>
-                  <a
-                    href="tel:08162214241"
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-danger px-3 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-red-800 transition-colors sm:w-auto sm:shrink-0"
-                  >
-                    <PhoneCall className="h-3 w-3" /> Call Fire Service (08162214241)
-                  </a>
+                {/* Card Sub-action */}
+                <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs">
+                  <span className="text-text-muted">Have a report token?</span>
+                  <Link href="/dashboard" className="font-semibold text-brand hover:underline flex items-center gap-1">
+                    Track status <ArrowRight className="h-3 w-3" />
+                  </Link>
                 </div>
               </div>
             </div>
@@ -136,103 +183,127 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4-Column Feature Strip (Direct Reproduction from Reference Image 1) */}
-      <section className="bg-brand py-6 text-white shadow-inner">
+      {/* 2. Key Trust Guarantees & Pillars */}
+      <section className="bg-white py-10 border-b border-border shadow-2xs">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {/* 1. Easy Reporting */}
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-gold shadow-xs">
-                <Shield className="h-6 w-6 text-gold" />
+            {/* Pillar 1 */}
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                <EyeOff className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white">Easy Reporting</h3>
-                <p className="text-xs text-purple-200">Submit incidents in a few simple steps</p>
+                <h2 className="text-sm font-bold text-brand">100% Confidential</h2>
+                <p className="mt-0.5 text-xs text-text-secondary leading-relaxed">
+                  Submit sensitive reports with reporter identity protected and optional anonymity.
+                </p>
               </div>
             </div>
 
-            {/* 2. Anonymous Option */}
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-gold shadow-xs">
-                <Lock className="h-6 w-6 text-gold" />
+            {/* Pillar 2 */}
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                <Building2 className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white">Anonymous Option</h3>
-                <p className="text-xs text-purple-200">Report anonymously with complete privacy</p>
+                <h2 className="text-sm font-bold text-brand">Campus-Wide Coverage</h2>
+                <p className="mt-0.5 text-xs text-text-secondary leading-relaxed">
+                  Covers all 13 Halls of Residence, Faculties, Central Campus, and staff quarters.
+                </p>
               </div>
             </div>
 
-            {/* 3. Track Status */}
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-gold shadow-xs">
-                <Bell className="h-6 w-6 text-gold" />
+            {/* Pillar 3 */}
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                <Shield className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white">Track Status</h3>
-                <p className="text-xs text-purple-200">Get real-time updates on your report</p>
+                <h2 className="text-sm font-bold text-brand">Direct Response Protocol</h2>
+                <p className="mt-0.5 text-xs text-text-secondary leading-relaxed">
+                  Authorized security personnel review submissions with verified audit logging.
+                </p>
               </div>
             </div>
 
-            {/* 4. One-Tap Help */}
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-gold shadow-xs">
-                <PhoneCall className="h-6 w-6 text-gold" />
+            {/* Pillar 4 */}
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                <Clock className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white">One-Tap Help</h3>
-                <p className="text-xs text-purple-200">Quick access to emergency contacts</p>
+                <h2 className="text-sm font-bold text-brand">Transparent Progress</h2>
+                <p className="mt-0.5 text-xs text-text-secondary leading-relaxed">
+                  Track the entire lifecycle from Received to In Progress and final Resolution.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* About Soro Section */}
-      <section id="about" className="bg-white py-16 sm:py-20 border-b border-border">
+      {/* 3. Category Explorer: What Can You Report? */}
+      <section className="bg-warm-cream/30 py-16 sm:py-20 border-b border-border">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="text-center">
-            <span className="text-xs font-bold uppercase tracking-wider text-gold">About Soro</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-gold">Incident Categories</span>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-brand sm:text-4xl">
-              Campus Safety Built for Students & Responders
+              What Can You Report on Soro?
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base text-text-secondary sm:text-lg">
-              Soro bridge students and campus security at Obafemi Awolowo University. Designed for speed, accountability, and student confidentiality.
+            <p className="mx-auto mt-3 max-w-2xl text-sm text-text-secondary sm:text-base">
+              From physical campus hazards to theft and welfare concerns, Soro provides a structured channel to report incidents without friction.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            <Card className="border-border bg-warm-cream/30 hover:border-gold/50 transition-colors">
-              <CardHeader>
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand text-gold">
-                  <Shield className="h-5 w-5 text-gold" />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Category 1 */}
+            <Card className="border-border bg-white hover:border-gold hover:shadow-xs transition-all">
+              <CardHeader className="p-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-100 text-amber-800">
+                  <FileText className="h-5 w-5" />
                 </div>
-                <CardTitle className="mt-3 text-lg font-bold text-brand">Secure & Accountable</CardTitle>
-                <CardDescription className="text-sm text-text-secondary">
-                  Every submitted report is logged with an immutable audit trail, ensuring security officers and administrators investigate transparently.
+                <CardTitle className="mt-3 text-base font-bold text-brand">Theft & Lost Property</CardTitle>
+                <CardDescription className="text-xs text-text-secondary leading-relaxed">
+                  Missing laptops, phones, student ID cards, or property break-ins across hostels and study areas.
                 </CardDescription>
               </CardHeader>
             </Card>
 
-            <Card className="border-border bg-warm-cream/30 hover:border-gold/50 transition-colors">
-              <CardHeader>
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand text-gold">
-                  <EyeOff className="h-5 w-5 text-gold" />
+            {/* Category 2 */}
+            <Card className="border-border bg-white hover:border-gold hover:shadow-xs transition-all">
+              <CardHeader className="p-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 text-brand">
+                  <Shield className="h-5 w-5" />
                 </div>
-                <CardTitle className="mt-3 text-lg font-bold text-brand">Confidential Reporting</CardTitle>
-                <CardDescription className="text-sm text-text-secondary">
-                  Students may report sensitive concerns anonymously. Your personal information will never be shared without consent.
+                <CardTitle className="mt-3 text-base font-bold text-brand">Personal Safety</CardTitle>
+                <CardDescription className="text-xs text-text-secondary leading-relaxed">
+                  Harassment, threats, physical altercations, bullying, or suspicious perimeter activity.
                 </CardDescription>
               </CardHeader>
             </Card>
 
-            <Card className="border-border bg-warm-cream/30 hover:border-gold/50 transition-colors">
-              <CardHeader>
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand text-gold">
-                  <Clock className="h-5 w-5 text-gold" />
+            {/* Category 3 */}
+            <Card className="border-border bg-white hover:border-gold hover:shadow-xs transition-all">
+              <CardHeader className="p-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-100 text-danger">
+                  <AlertTriangle className="h-5 w-5" />
                 </div>
-                <CardTitle className="mt-3 text-lg font-bold text-brand">Transparent Progress</CardTitle>
-                <CardDescription className="text-sm text-text-secondary">
-                  Monitor the investigation lifecycle from &quot;Received&quot; to &quot;In Progress&quot; and &quot;Resolved&quot; in real-time.
+                <CardTitle className="mt-3 text-base font-bold text-brand">Facility Hazards</CardTitle>
+                <CardDescription className="text-xs text-text-secondary leading-relaxed">
+                  Exposed high-voltage cables, dark walkway lighting failures, structural hazards, or severe water leaks.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            {/* Category 4 */}
+            <Card className="border-border bg-white hover:border-gold hover:shadow-xs transition-all">
+              <CardHeader className="p-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800">
+                  <Activity className="h-5 w-5" />
+                </div>
+                <CardTitle className="mt-3 text-base font-bold text-brand">Medical & Welfare</CardTitle>
+                <CardDescription className="text-xs text-text-secondary leading-relaxed">
+                  Non-critical health concerns, student welfare assistance, or urgent clinic referrals.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -240,8 +311,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* How Soro Works Section */}
-      <section id="how-it-works" className="bg-warm-cream/40 py-16 sm:py-20 border-b border-border">
+      {/* 4. How Soro Works: Visual Stepper */}
+      <section id="how-it-works" className="bg-white py-16 sm:py-20 border-b border-border">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="text-center">
             <span className="text-xs font-bold uppercase tracking-wider text-gold">Simple 3-Step Process</span>
@@ -255,82 +326,82 @@ export default function HomePage() {
 
           <div className="mt-12 grid gap-8 sm:grid-cols-3">
             {/* Step 1 */}
-            <div className="flex flex-col items-center text-center rounded-xl border border-amber-200/70 bg-white p-6 shadow-2xs">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-gold font-extrabold text-lg shadow-xs">
-                1
+            <div className="relative flex flex-col items-center text-center rounded-xl border border-border bg-warm-cream/20 p-6 shadow-2xs">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-gold font-bold text-base shadow-xs">
+                01
               </div>
               <h3 className="mt-4 font-bold text-brand text-base">Submit Your Report</h3>
-              <p className="mt-2 text-sm text-text-secondary leading-relaxed">
-                Describe the incident, choose campus location, specify urgency, and attach optional photo evidence.
+              <p className="mt-2 text-xs sm:text-sm text-text-secondary leading-relaxed">
+                Describe what occurred, choose your campus location, select urgency, and optionally attach photos or report anonymously.
               </p>
             </div>
 
             {/* Step 2 */}
-            <div className="flex flex-col items-center text-center rounded-xl border border-amber-200/70 bg-white p-6 shadow-2xs">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-gold font-extrabold text-lg shadow-xs">
-                2
+            <div className="relative flex flex-col items-center text-center rounded-xl border border-border bg-warm-cream/20 p-6 shadow-2xs">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-gold font-bold text-base shadow-xs">
+                02
               </div>
-              <h3 className="mt-4 font-bold text-brand text-base">Security Review</h3>
-              <p className="mt-2 text-sm text-text-secondary leading-relaxed">
-                Authorized campus security personnel evaluate the report and initiate necessary response actions.
+              <h3 className="mt-4 font-bold text-brand text-base">Security Review & Dispatch</h3>
+              <p className="mt-2 text-xs sm:text-sm text-text-secondary leading-relaxed">
+                Authorized campus security personnel review the incident, assess urgency, and coordinate appropriate patrol or response.
               </p>
             </div>
 
             {/* Step 3 */}
-            <div className="flex flex-col items-center text-center rounded-xl border border-amber-200/70 bg-white p-6 shadow-2xs">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-gold font-extrabold text-lg shadow-xs">
-                3
+            <div className="relative flex flex-col items-center text-center rounded-xl border border-border bg-warm-cream/20 p-6 shadow-2xs">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-gold font-bold text-base shadow-xs">
+                03
               </div>
-              <h3 className="mt-4 font-bold text-brand text-base">Follow Progress</h3>
-              <p className="mt-2 text-sm text-text-secondary leading-relaxed">
-                Receive timeline updates directly on your dashboard as official notes and resolution progress are posted.
+              <h3 className="mt-4 font-bold text-brand text-base">Transparent Follow-Up</h3>
+              <p className="mt-2 text-xs sm:text-sm text-text-secondary leading-relaxed">
+                Receive timeline updates directly on your dashboard as official investigation notes and resolution progress are logged.
               </p>
             </div>
           </div>
 
-          <div className="mt-10 flex justify-center">
+          <div className="mt-12 flex justify-center">
             <Link href="/report/new">
-              <Button size="lg" className="bg-brand text-white hover:bg-brand-hover font-semibold px-8 shadow-sm">
-                Get Started Now <ArrowRight className="ml-2 h-4 w-4 text-gold" />
+              <Button size="lg" className="bg-brand text-white hover:bg-brand-hover font-semibold px-8 shadow-sm h-12">
+                Start a New Report <ArrowRight className="ml-2 h-4 w-4 text-gold" />
               </Button>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Urgent Emergency Callout Section */}
-      <section className="bg-white py-12">
+      {/* 5. Clean Emergency Triage & Protocol Notice */}
+      <section className="bg-warm-cream/50 py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col items-center justify-between gap-6 rounded-xl border-2 border-danger/40 bg-red-50/70 p-6 sm:flex-row sm:p-8">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-xl border-2 border-danger/30 bg-red-50/60 p-6 sm:p-8 lg:flex-row lg:items-center">
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-danger text-white shadow-xs">
-                <PhoneCall className="h-6 w-6" />
+                <Flame className="h-6 w-6" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-lg font-bold text-danger">Active Fire or Immediate Rescue Emergency?</h3>
-                  <span className="rounded bg-danger/10 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-danger border border-danger/20">
+                  <Badge variant="urgencyCritical" className="text-[10px] uppercase font-bold tracking-wider">
                     Fire Service Only
-                  </span>
+                  </Badge>
                 </div>
-                <p className="mt-1 text-sm text-text-secondary max-w-xl">
-                  <strong>Notice:</strong> 08162214241 is the direct hotline <strong className="text-danger font-semibold">strictly for the OAU Campus Fire Service</strong> (active fires, smoke, gas leaks, and physical rescues). It is <em>not</em> a general campus emergency dispatch. For health or security incidents, consult the emergency directory.
+                <p className="mt-1.5 text-xs sm:text-sm text-text-secondary max-w-2xl leading-relaxed">
+                  For active fires, toxic smoke, chemical hazards, or structural entrapment, call the <strong>OAU Campus Fire Service</strong> hotline immediately. Soro does not replace real-time dispatchers.
                 </p>
               </div>
             </div>
 
-            <div className="flex w-full flex-col gap-2 sm:w-auto">
+            <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
               <a
                 href="tel:08162214241"
-                className="flex items-center justify-center gap-2 rounded-md bg-danger px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-red-800 text-center"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-danger px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-red-800 transition-colors"
               >
                 <PhoneCall className="h-4 w-4" /> Call Fire Service (08162214241)
               </a>
               <Link
                 href="/emergency"
-                className="text-center text-xs font-semibold text-brand underline hover:text-brand-hover"
+                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-white px-4 py-2 text-xs font-semibold text-brand hover:bg-surface-muted transition-colors text-center"
               >
-                View full emergency directory
+                View Full Emergency Directory
               </Link>
             </div>
           </div>
