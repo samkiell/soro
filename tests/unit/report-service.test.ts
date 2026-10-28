@@ -7,6 +7,10 @@ const prisma = vi.hoisted(() => ({
     findUnique: vi.fn(),
     findFirst: vi.fn(),
   },
+  user: {
+    findFirst: vi.fn(),
+    create: vi.fn(),
+  },
 }));
 const storage = vi.hoisted(() => ({ photoExists: vi.fn() }));
 const permissions = vi.hoisted(() => ({ getCurrentUser: vi.fn() }));
@@ -18,10 +22,12 @@ vi.mock("@/lib/permissions", async () => ({
   ...permissions,
 }));
 
-import { createReport } from "@/features/reports/actions";
+import { createGuestReportAction, createReport } from "@/features/reports/actions";
 import {
+  createGuestReport,
   createReportForUser,
   getReportForStudent,
+  GUEST_USER_ID,
   listReportsForStudent,
 } from "@/server/services/report-service";
 
@@ -43,6 +49,8 @@ const input = {
 beforeEach(() => {
   vi.clearAllMocks();
   vi.spyOn(console, "error").mockImplementation(() => {});
+  prisma.user.findFirst.mockResolvedValue({ id: GUEST_USER_ID, role: "STUDENT" });
+  prisma.user.create.mockResolvedValue({ id: GUEST_USER_ID, role: "STUDENT" });
   prisma.report.create.mockResolvedValue({
     id: "creport1",
     status: "RECEIVED",
@@ -258,5 +266,46 @@ describe("getReportForStudent", () => {
         where: { id: { endsWith: "creport1" } },
       }),
     );
+  });
+
+  it("allows unauthenticated users to view a guest report directly by ID", async () => {
+    const guestReport = { ...dummyReport, reporterId: GUEST_USER_ID };
+    prisma.report.findUnique.mockResolvedValue(guestReport);
+
+    const report = await getReportForStudent(null, "creport1");
+    expect(report).not.toBeNull();
+    expect(report?.id).toBe("creport1");
+    expect(report?.isOwner).toBe(true);
+  });
+});
+
+describe("createGuestReport", () => {
+  it("saves a guest emergency report with GUEST_USER_ID and isAnonymous true", async () => {
+    const result = await createGuestReport(input);
+
+    expect(result).toEqual({
+      success: true,
+      report: { id: "creport1", status: "RECEIVED", createdAt: "2026-10-25T10:00:00.000Z" },
+    });
+    const { data } = prisma.report.create.mock.calls[0][0];
+    expect(data).toMatchObject({
+      reporterId: GUEST_USER_ID,
+      status: "RECEIVED",
+      isAnonymous: true,
+      photoKey: null,
+    });
+  });
+});
+
+describe("createGuestReportAction", () => {
+  it("allows unauthenticated users to submit guest reports without a session", async () => {
+    permissions.getCurrentUser.mockResolvedValue(null);
+    const result = await createGuestReportAction(input);
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects invalid input with validation errors", async () => {
+    const result = await createGuestReportAction({ ...input, title: "" });
+    expect(result).toMatchObject({ success: false, error: "VALIDATION_ERROR" });
   });
 });

@@ -77,6 +77,76 @@ export async function createReportForUser(
   }
 }
 
+export const GUEST_USER_ID = "guest-emergency-reporter";
+export const GUEST_USER_EMAIL = "guest-emergency@soro.oauife.edu.ng";
+
+export async function getOrCreateGuestUser(): Promise<Actor> {
+  let user = await prisma.user.findFirst({
+    where: {
+      OR: [{ id: GUEST_USER_ID }, { email: GUEST_USER_EMAIL }],
+    },
+    select: { id: true, role: true },
+  });
+
+  if (!user) {
+    try {
+      user = await prisma.user.create({
+        data: {
+          id: GUEST_USER_ID,
+          name: "Guest Emergency Reporter",
+          email: GUEST_USER_EMAIL,
+          passwordHash: "unusable-emergency-guest-account-disabled",
+          role: "STUDENT",
+        },
+        select: { id: true, role: true },
+      });
+    } catch {
+      user = await prisma.user.findFirst({
+        where: { email: GUEST_USER_EMAIL },
+        select: { id: true, role: true },
+      });
+    }
+  }
+
+  return { id: user?.id ?? GUEST_USER_ID, role: "STUDENT" };
+}
+
+export async function createGuestReport(
+  input: ValidCreateReportInput,
+): Promise<CreateReportResult> {
+  const guestActor = await getOrCreateGuestUser();
+
+  try {
+    const report = await prisma.report.create({
+      data: {
+        reporterId: guestActor.id,
+        title: input.title,
+        description: input.description,
+        location: input.location,
+        incidentType: input.incidentType,
+        urgency: input.urgency,
+        isAnonymous: true,
+        photoKey: null,
+        status: "RECEIVED",
+        statusHistory: { create: { fromStatus: null, toStatus: "RECEIVED" } },
+      },
+      select: { id: true, status: true, createdAt: true },
+    });
+
+    return {
+      success: true,
+      report: {
+        id: report.id,
+        status: report.status,
+        createdAt: report.createdAt.toISOString(),
+      },
+    };
+  } catch (error) {
+    console.error("[reports] guest create failed", (error as Error).name);
+    return { success: false, error: "INTERNAL_ERROR" };
+  }
+}
+
 /** Minimal lookup for authorizing access to a report's photo. */
 export async function findReportPhotoRef(reportIdOrRef: string) {
   const trimmed = reportIdOrRef.trim();
@@ -214,14 +284,19 @@ export async function getReportForStudent(
     return null;
   }
 
+  const isGuestReport = report.reporterId === GUEST_USER_ID;
+
   // If queried by exact database ID, enforce actor ownership/admin permissions.
-  // If queried by valid 8-char reference code, allow viewing status & public details.
-  if (!matchedByRef && (!actor || !canViewReport(actor, report))) {
+  // If queried by valid 8-char reference code or if it's a guest report, allow viewing status & public details.
+  if (!matchedByRef && (!actor || !canViewReport(actor, report)) && !isGuestReport) {
     return null;
   }
 
   const { reporterId, photoKey, ...rest } = report;
-  const isOwner = Boolean(actor && reporterId === actor.id);
+  const isOwner = Boolean(
+    (actor && reporterId === actor.id) ||
+    (isGuestReport && !actor)
+  );
   return {
     ...rest,
     isOwner,

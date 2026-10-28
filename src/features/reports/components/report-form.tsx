@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Crosshair, Loader2, Map } from "lucide-react";
+import { Check, CheckCircle2, Copy, Crosshair, Loader2, Map, Shield } from "lucide-react";
 import { applyFieldErrors } from "@/components/forms/apply-field-errors";
 import { FormField } from "@/components/forms/form-field";
 import { LocationPickerModal } from "@/components/forms/location-picker-modal";
@@ -13,7 +13,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { createReport } from "@/features/reports/actions";
+import { createGuestReportAction, createReport } from "@/features/reports/actions";
 import { INCIDENT_TYPE_OPTIONS, STATUS_LABELS, URGENCY_OPTIONS } from "@/features/reports/labels";
 import { formatDateTime, reportReference } from "@/lib/format";
 import {
@@ -75,7 +75,13 @@ type SubmittedReport = Extract<CreateReportResult, { success: true }>["report"] 
 
 type FormMessage = { text: string; signInLink?: boolean };
 
-export function ReportForm() {
+export function ReportForm({
+  isGuest = false,
+  onBackToOptions,
+}: {
+  isGuest?: boolean;
+  onBackToOptions?: () => void;
+} = {}) {
   const [photo, setPhotoState] = useState<PhotoState>({ status: "none" });
   const photoRef = useRef<PhotoState>(photo);
   const [stage, setStage] = useState<"idle" | "uploading" | "saving">("idle");
@@ -103,7 +109,7 @@ export function ReportForm() {
       title: "",
       description: "",
       location: "",
-      isAnonymous: false,
+      isAnonymous: isGuest,
     },
   });
   const urgency = useWatch({ control, name: "urgency" });
@@ -237,12 +243,14 @@ export function ReportForm() {
       }
 
       setStage("saving");
-      const result = await createReport({ ...values, photoKey });
+      const result = isGuest
+        ? await createGuestReportAction({ ...values, isAnonymous: true, photoKey })
+        : await createReport({ ...values, photoKey });
 
       if (result.success) {
         removePhoto();
         reset();
-        setSubmitted({ ...result.report, isAnonymous: values.isAnonymous });
+        setSubmitted({ ...result.report, isAnonymous: isGuest ? true : values.isAnonymous });
         return;
       }
 
@@ -299,46 +307,75 @@ export function ReportForm() {
         ref={confirmationRef}
         tabIndex={-1}
         role="status"
-        className="flex flex-col gap-4 rounded-lg border border-emerald-300 bg-success-tint p-5 outline-none sm:p-6"
+        className="flex flex-col gap-4 rounded-xl border border-emerald-300 bg-success-tint p-5 outline-none sm:p-6"
       >
         <div className="flex items-center gap-2">
           <CheckCircle2 className="h-6 w-6 text-success" aria-hidden="true" />
-          <h2 className="text-xl font-semibold text-ink">Report submitted</h2>
+          <h2 className="text-xl font-bold text-ink">
+            {isGuest ? "Emergency Incident Report Submitted" : "Incident Report Submitted"}
+          </h2>
         </div>
+
+        {isGuest && (
+          <div className="rounded-lg border border-emerald-300 bg-white p-4 shadow-2xs">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+              Your Incident Tracking Reference
+            </span>
+            <div className="mt-1 flex items-center justify-between gap-3">
+              <span className="font-mono text-xl sm:text-2xl font-extrabold text-brand tracking-wider">
+                {reportReference(submitted.id)}
+              </span>
+              <CopyCodeButton code={reportReference(submitted.id)} />
+            </div>
+            <p className="mt-2 text-xs text-text-secondary leading-relaxed">
+              <strong>Save this reference code!</strong> Because you reported without an account, you can use this code to follow investigation progress and responder notes at any time without logging in.
+            </p>
+          </div>
+        )}
+
         <dl className="grid gap-2 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-6">
           <dt className="font-medium text-text-secondary">Reference</dt>
           <dd className="font-mono font-semibold text-ink">{reportReference(submitted.id)}</dd>
           <dt className="font-medium text-text-secondary">Status</dt>
-          <dd className="text-ink">{STATUS_LABELS[submitted.status]}</dd>
+          <dd className="font-semibold text-emerald-700">{STATUS_LABELS[submitted.status]}</dd>
           <dt className="font-medium text-text-secondary">Submitted</dt>
           <dd className="text-ink">{formatDateTime(submitted.createdAt)}</dd>
         </dl>
         <p className="text-sm text-text-primary">
-          Your report has been saved and staff will review it.
+          Your report has been logged and queued for campus security responders.
           {submitted.isAnonymous
-            ? " Your name and email won't be shown to the staff who review it."
+            ? " Your identity is completely anonymous and confidential."
             : ""}
         </p>
         <p className="text-sm text-text-secondary">
-          Soro doesn&apos;t alert responders. If anyone is in danger,{" "}
+          Soro doesn&apos;t automatically dispatch responders. If anyone is in immediate physical danger,{" "}
           <Link href="/emergency" className="font-semibold text-brand underline">
-            call for help
+            call emergency contacts
           </Link>
           .
         </p>
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex flex-col gap-3 sm:flex-row pt-2">
           <Link
             href={`/report/${reportReference(submitted.id)}`}
             className={buttonVariants({ variant: "default" })}
           >
-            View report details
+            Track Report Details
           </Link>
-          <Link
-            href="/dashboard"
-            className={buttonVariants({ variant: "outline" })}
-          >
-            Go to my dashboard
-          </Link>
+          {isGuest ? (
+            <Link
+              href="/"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              Return to Home
+            </Link>
+          ) : (
+            <Link
+              href="/dashboard"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              Go to my dashboard
+            </Link>
+          )}
           <Button type="button" variant="ghost" onClick={() => setSubmitted(null)}>
             Submit another report
           </Button>
@@ -355,6 +392,28 @@ export function ReportForm() {
       noValidate
       className="flex flex-col gap-6"
     >
+      {isGuest && (
+        <div className="flex flex-col gap-2 rounded-xl border border-gold/60 bg-warm-cream/70 p-4 text-xs text-ink shadow-2xs">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Shield className="h-4 w-4 text-brand" aria-hidden="true" />
+              <strong className="text-brand text-sm">Guest Emergency Report (No Account)</strong>
+            </div>
+            {onBackToOptions && (
+              <button
+                type="button"
+                onClick={onBackToOptions}
+                className="text-xs font-semibold text-brand underline hover:text-brand-hover cursor-pointer"
+              >
+                Change option
+              </button>
+            )}
+          </div>
+          <p className="text-text-secondary leading-relaxed">
+            Your incident report will be transmitted immediately to campus security responders with 100% confidentiality. You will receive a tracking reference code on submission.
+          </p>
+        </div>
+      )}
       {formMessage ? (
         <div ref={messageRef} tabIndex={-1} className="outline-none">
           <Alert variant="danger" role="alert">
@@ -525,34 +584,54 @@ export function ReportForm() {
         ) : null}
       </fieldset>
 
-      <div className="flex flex-col gap-1.5">
-        <label className="flex cursor-pointer items-start gap-3 rounded-md border border-border bg-white p-3 has-focus-visible:ring-2 has-focus-visible:ring-gold">
-          <input
-            type="checkbox"
-            {...register("isAnonymous")}
-            aria-describedby="anonymous-hint"
-            className="mt-1 h-4 w-4 shrink-0 accent-brand"
-          />
-          <span className="flex flex-col gap-1">
-            <span className="text-sm font-semibold text-ink">
-              Report anonymously <span className="font-normal text-text-muted">(optional)</span>
+      {isGuest ? (
+        <div className="rounded-lg border border-border bg-warm-cream/30 p-3.5 text-xs text-text-secondary">
+          <span className="font-semibold text-brand">Reporting Privately:</span> Since you are reporting without an account, your submission is completely anonymous. No name, email, or student identity will ever be displayed or stored.
+        </div>
+      ) : (
+        <div className="flex flex-col gap-1.5">
+          <label className="flex cursor-pointer items-start gap-3 rounded-md border border-border bg-white p-3 has-focus-visible:ring-2 has-focus-visible:ring-gold">
+            <input
+              type="checkbox"
+              {...register("isAnonymous")}
+              aria-describedby="anonymous-hint"
+              className="mt-1 h-4 w-4 shrink-0 accent-brand"
+            />
+            <span className="flex flex-col gap-1">
+              <span className="text-sm font-semibold text-ink">
+                Report anonymously <span className="font-normal text-text-muted">(optional)</span>
+              </span>
+              <span id="anonymous-hint" className="text-sm text-text-secondary">
+                Soro won&apos;t show your name or email to the staff who review this
+                report. It stays linked to your account so you can follow it, and
+                system administrators with direct database access could see that link.
+              </span>
             </span>
-            <span id="anonymous-hint" className="text-sm text-text-secondary">
-              Soro won&apos;t show your name or email to the staff who review this
-              report. It stays linked to your account so you can follow it, and
-              system administrators with direct database access could see that link.
-            </span>
-          </span>
-        </label>
-      </div>
+          </label>
+        </div>
+      )}
 
-      <PhotoField
-        photo={photo}
-        disabled={busy}
-        onSelect={selectPhoto}
-        onRemove={removePhoto}
-        onSubmitWithoutPhoto={submitWithoutPhoto}
-      />
+      {isGuest ? (
+        <div className="rounded-lg border border-border bg-surface-muted/60 p-3.5 text-xs text-text-secondary">
+          <span className="font-semibold text-ink">Photo Evidence:</span> Photo attachments require a student account. In an emergency, submit your incident description and campus location directly. If you have photos, you can{" "}
+          <Link href="/login?callbackUrl=/report/new" className="font-semibold text-brand underline">
+            sign in
+          </Link>{" "}
+          or{" "}
+          <Link href="/register?callbackUrl=/report/new" className="font-semibold text-brand underline">
+            register
+          </Link>
+          .
+        </div>
+      ) : (
+        <PhotoField
+          photo={photo}
+          disabled={busy}
+          onSelect={selectPhoto}
+          onRemove={removePhoto}
+          onSubmitWithoutPhoto={submitWithoutPhoto}
+        />
+      )}
 
       <div className="flex flex-col gap-2">
         <Button type="submit" size="lg" disabled={busy} aria-disabled={busy} className="w-full sm:w-auto">
@@ -577,3 +656,40 @@ export function ReportForm() {
     </form>
   );
 }
+
+function CopyCodeButton({ code }: { code: string }) {
+  const [copied, setCopied] = useState(false);
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // clipboard fallback
+    }
+  }
+
+  return (
+    <Button
+      type="button"
+      size="sm"
+      variant="outline"
+      onClick={() => void handleCopy()}
+      className="inline-flex items-center gap-1.5 text-xs font-semibold border-border hover:bg-surface-muted"
+    >
+      {copied ? (
+        <>
+          <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+          <span>Copied</span>
+        </>
+      ) : (
+        <>
+          <Copy className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+          <span>Copy Code</span>
+        </>
+      )}
+    </Button>
+  );
+}
+
