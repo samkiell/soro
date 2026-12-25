@@ -38,6 +38,37 @@ import {
 import type { CreateReportResult, UploadPhotoError, UploadPhotoResult } from "@/types";
 import { PhotoField, type PhotoState } from "./photo-field";
 
+const OAU_CAMPUS_LOCATIONS = [
+  "Angola Hall",
+  "Awolowo Hall",
+  "Fajuyi Hall",
+  "Moremi Hall",
+  "Mozambique Hall",
+  "Postgraduate (PG) Hall",
+  "Alumni Hall",
+  "ETF Hall",
+  "Hezekiah Oluwasanmi Library",
+  "Amphitheatre",
+  "Oduduwa Hall",
+  "Senate Building",
+  "Spider Building",
+  "BOOC Lecture Theatre",
+  "Health Centre",
+  "Student Union Building (SUB)",
+  "Faculty of Technology",
+  "Faculty of Science",
+  "Faculty of Arts",
+  "Faculty of Law",
+  "Faculty of Social Sciences",
+  "Faculty of Environmental Design & Management",
+  "Faculty of Agriculture",
+  "Faculty of Education",
+  "Faculty of Pharmacy",
+  "College of Health Sciences",
+  "Sports Complex",
+  "Campus Main Gate",
+] as const;
+
 const QUICK_LANDMARKS = [
   "Senate Building",
   "Hezekiah Library",
@@ -114,6 +145,7 @@ export function ReportForm({
   });
   const urgency = useWatch({ control, name: "urgency" });
   const currentLocationValue = useWatch({ control, name: "location" });
+  const currentDescValue = useWatch({ control, name: "description" }) ?? "";
 
   async function handleDetectLocation() {
     setIsLocating(true);
@@ -453,7 +485,12 @@ export function ReportForm({
         error={errors.description?.message}
       >
         {(c) => (
-          <Textarea {...c} {...register("description")} rows={6} maxLength={REPORT_LIMITS.description.max} />
+          <div className="flex flex-col gap-1.5">
+            <Textarea {...c} {...register("description")} rows={6} maxLength={REPORT_LIMITS.description.max} />
+            <div className="text-right text-[11px] font-medium tabular-nums text-[#5B6885]">
+              {currentDescValue.length} / {REPORT_LIMITS.description.max} characters
+            </div>
+          </div>
         )}
       </FormField>
 
@@ -493,10 +530,11 @@ export function ReportForm({
 
         <Input
           id="location"
+          list="oau-locations-datalist"
           {...register("location")}
           aria-describedby={errors.location ? "location-error" : "location-hint"}
           maxLength={REPORT_LIMITS.location.max}
-          placeholder="e.g. Hezekiah Library 2nd Floor, or Moremi Block A"
+          placeholder="Select campus location or enter details..."
         />
 
         {locationError ? (
@@ -510,6 +548,12 @@ export function ReportForm({
             {errors.location.message}
           </p>
         ) : null}
+
+        <datalist id="oau-locations-datalist">
+          {OAU_CAMPUS_LOCATIONS.map((loc) => (
+            <option key={loc} value={loc} />
+          ))}
+        </datalist>
 
         <div className="flex items-center gap-1.5 overflow-x-auto pt-1 no-scrollbar">
           <span className="shrink-0 text-[11px] font-medium text-text-muted">Quick landmarks:</span>

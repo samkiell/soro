@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function StudentDashboardPage() {
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-8 sm:px-6">
+    <div className="flex flex-col gap-6 sm:gap-8 pb-12">
       <Suspense fallback={<DashboardSkeleton />}>
         <DashboardContent />
       </Suspense>
@@ -41,52 +41,27 @@ async function DashboardContent() {
 
   return (
     <>
-      {/* Header */}
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1">
-          <span className="text-xs font-bold uppercase tracking-wider text-brand">
-            Student Portal
-          </span>
-          <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-            My Incident Reports
-          </h1>
-          <p className="text-sm text-text-secondary">
-            Follow up on your submitted reports, track status changes, and submit new incidents.
-          </p>
-        </div>
-        <Link
-          href="/report/new"
-          className={cn(
-            buttonVariants({ variant: "default" }),
-            "inline-flex items-center gap-2 self-start font-semibold shadow-xs sm:self-center",
-          )}
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          Report new incident
-        </Link>
-      </header>
-
       {/* Safety Notice Banner */}
       <aside
         aria-label="Campus emergency notice"
-        className="flex flex-col gap-3 rounded-xl border border-gold/40 bg-light-gold/60 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
+        className="flex flex-col gap-3 rounded-2xl border border-gold/40 bg-light-gold/60 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 shadow-2xs"
       >
         <div className="flex items-start gap-3">
           <AlertTriangle
-            className="mt-0.5 h-5 w-5 shrink-0 text-brand"
+            className="mt-0.5 h-5 w-5 shrink-0 text-[#0B2A66]"
             aria-hidden="true"
           />
           <div className="text-sm">
             <div className="flex flex-wrap items-center gap-2">
               <strong className="font-semibold text-ink">
-                OAU Campus Fire Service
+                OAU Campus Fire & Rescue Hotline
               </strong>
-              <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900 border border-amber-300">
+              <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900 border border-amber-300">
                 Fire & Rescue Only
               </span>
             </div>
-            <p className="text-text-secondary mt-0.5">
-              08162214241 is strictly for active fires or rescue hazards (not general emergency dispatch). For security or medical help, view directory.
+            <p className="text-text-secondary mt-0.5 text-xs sm:text-sm">
+              08162214241 is strictly for active fires or rescue hazards. For medical, harassment, or general emergency response, view the directory.
             </p>
           </div>
         </div>
@@ -95,77 +70,108 @@ async function DashboardContent() {
             href="tel:08162214241"
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "border-danger/30 bg-white font-semibold text-danger hover:bg-red-50",
+              "border-danger/30 bg-white font-semibold text-danger hover:bg-red-50 text-xs sm:text-sm shadow-2xs",
             )}
           >
             <PhoneCall className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-            Fire Service: 08162214241
+            08162214241
           </a>
           <Link
             href="/emergency"
             className={cn(
               buttonVariants({ variant: "ghost", size: "sm" }),
-              "text-xs font-semibold text-brand underline-offset-4 hover:underline",
+              "text-xs font-semibold text-[#1A56C8] underline-offset-4 hover:underline",
             )}
           >
-            Emergency directory
+            Directory
           </Link>
         </div>
       </aside>
 
-      {/* Overview Metric Stats */}
+      {/* Overview Metric Stats (FixOAU 4-card Grid) */}
       <section aria-labelledby="metrics-heading">
         <h2 id="metrics-heading" className="sr-only">
           Report summary statistics
         </h2>
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-          <div className="flex flex-col gap-1 rounded-xl border border-border bg-white p-4 shadow-2xs">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-text-secondary">
-              <FileText className="h-3.5 w-3.5 text-text-muted" aria-hidden="true" />
-              Total reports
-            </span>
-            <span className="text-2xl font-extrabold tabular-nums text-ink sm:text-3xl">
-              {total}
-            </span>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
+          {/* Total Reports */}
+          <div className="flex items-center gap-3.5 rounded-2xl border border-[#DCE4F3] bg-white p-4 sm:p-5 shadow-xs transition-all hover:border-[#1A56C8]/40 hover:shadow-sm">
+            <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-[#E3EDFF] text-[#1A56C8]">
+              <FileText className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#5B6885]">Total Reports</p>
+              <strong className="text-2xl font-extrabold text-[#0B2A66] tabular-nums sm:text-3xl">
+                {total}
+              </strong>
+            </div>
           </div>
 
-          <div className="flex flex-col gap-1 rounded-xl border border-border bg-white p-4 shadow-2xs">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-text-secondary">
-              <Clock className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-              Received
-            </span>
-            <span className="text-2xl font-extrabold tabular-nums text-brand sm:text-3xl">
-              {received}
-            </span>
+          {/* Received / Pending */}
+          <div className="flex items-center gap-3.5 rounded-2xl border border-[#DCE4F3] bg-white p-4 sm:p-5 shadow-xs transition-all hover:border-amber-400/50 hover:shadow-sm">
+            <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF3D6] text-[#8A5B00]">
+              <Clock className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#5B6885]">Received</p>
+              <strong className="text-2xl font-extrabold text-[#8A5B00] tabular-nums sm:text-3xl">
+                {received}
+              </strong>
+            </div>
           </div>
 
-          <div className="flex flex-col gap-1 rounded-xl border border-border bg-white p-4 shadow-2xs">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-text-secondary">
-              <Clock className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
-              In progress
-            </span>
-            <span className="text-2xl font-extrabold tabular-nums text-amber-700 sm:text-3xl">
-              {inProgress}
-            </span>
+          {/* In Progress */}
+          <div className="flex items-center gap-3.5 rounded-2xl border border-[#DCE4F3] bg-white p-4 sm:p-5 shadow-xs transition-all hover:border-indigo-400/50 hover:shadow-sm">
+            <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-[#EDE7FF] text-[#6B4EE6]">
+              <Clock className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#5B6885]">In Progress</p>
+              <strong className="text-2xl font-extrabold text-[#6B4EE6] tabular-nums sm:text-3xl">
+                {inProgress}
+              </strong>
+            </div>
           </div>
 
-          <div className="flex flex-col gap-1 rounded-xl border border-border bg-white p-4 shadow-2xs">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-text-secondary">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-              Resolved
-            </span>
-            <span className="text-2xl font-extrabold tabular-nums text-emerald-700 sm:text-3xl">
-              {resolved}
-            </span>
+          {/* Resolved */}
+          <div className="flex items-center gap-3.5 rounded-2xl border border-[#DCE4F3] bg-white p-4 sm:p-5 shadow-xs transition-all hover:border-emerald-400/50 hover:shadow-sm">
+            <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-[#DDF3E5] text-[#15803D]">
+              <CheckCircle2 className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#5B6885]">Resolved</p>
+              <strong className="text-2xl font-extrabold text-[#15803D] tabular-nums sm:text-3xl">
+                {resolved}
+              </strong>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Reports List Section */}
-      <section aria-labelledby="reports-list-heading" className="flex flex-col gap-4">
-        <h2 id="reports-list-heading" className="text-lg font-bold text-ink">
-          Submitted Reports
-        </h2>
+      {/* Reports List Section (FixOAU Panel Layout) */}
+      <section
+        aria-labelledby="reports-list-heading"
+        className="flex flex-col gap-6 rounded-2xl border border-[#DCE4F3] bg-white p-5 sm:p-6 lg:p-7 shadow-xs"
+      >
+        <div className="flex flex-col gap-1 border-b border-border/70 pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 id="reports-list-heading" className="text-lg font-bold text-[#0B2A66] sm:text-xl">
+              Recent Incident Reports
+            </h2>
+            <p className="text-xs text-[#5B6885]">
+              Real-time verified status updates, responder milestones, and evidence history.
+            </p>
+          </div>
+
+          <Link
+            href="/report/new"
+            className="mt-2 sm:mt-0 inline-flex items-center gap-2 self-start rounded-xl bg-[#1A56C8] hover:bg-[#0F3D96] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>New report</span>
+          </Link>
+        </div>
+
         <StudentReportList reports={reports} />
       </section>
     </>
@@ -175,29 +181,19 @@ async function DashboardContent() {
 function DashboardSkeleton() {
   return (
     <div
-      className="flex flex-col gap-8"
+      className="flex flex-col gap-6 sm:gap-8"
       aria-busy="true"
       aria-label="Loading student dashboard"
     >
-      <div className="flex flex-col gap-2">
-        <div className="h-4 w-28 rounded bg-surface-muted" />
-        <div className="h-8 w-64 rounded bg-surface-muted" />
-        <div className="h-4 w-96 max-w-full rounded bg-surface-muted" />
-      </div>
-
-      <div className="h-20 rounded-xl bg-surface-muted" />
+      <div className="h-20 rounded-2xl bg-surface-muted animate-pulse" />
 
       <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="h-24 rounded-xl border border-border bg-white" />
+          <div key={i} className="h-24 rounded-2xl border border-border bg-white animate-pulse" />
         ))}
       </div>
 
-      <div className="flex flex-col gap-3">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="h-28 rounded-xl border border-border bg-white" />
-        ))}
-      </div>
+      <div className="h-80 rounded-2xl border border-border bg-white animate-pulse" />
     </div>
   );
 }

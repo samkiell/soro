@@ -34,7 +34,32 @@
   --color-info: #2563EB;
   --color-info-tint: #EFF6FF;
 
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* FixOAU / SCRMS palette */
+  --color-scrms-navy: #0B2A66;
+  --color-scrms-blue: #1A56C8;
+  --color-scrms-blue-dark: #0F3D96;
+  --color-scrms-admin-dark: #0E1626;
+  --color-scrms-bg: #F4F7FC;
+  --color-scrms-tint: #F2F6FD;
+  --color-scrms-surface: #FFFFFF;
+  --color-scrms-line: #DCE4F3;
+  --color-scrms-ink: #16233F;
+  --color-scrms-heading: #0B2A66;
+
+  /* Soft pastel badge & card tokens */
+  --color-soft-blue-bg: #E3EDFF;
+  --color-soft-blue-text: #1A56C8;
+  --color-soft-amber-bg: #FFF3D6;
+  --color-soft-amber-text: #8A5B00;
+  --color-soft-violet-bg: #EDE7FF;
+  --color-soft-violet-text: #6B4EE6;
+  --color-soft-green-bg: #DDF3E5;
+  --color-soft-green-text: #15803D;
+  --color-soft-red-bg: #FDE4E4;
+  --color-soft-red-text: #B3261E;
+
+  --font-sans: var(--font-plus-jakarta), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-plus-jakarta: var(--font-plus-jakarta), sans-serif;
 }
 
 :root {
