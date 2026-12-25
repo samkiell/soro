@@ -17,12 +17,23 @@ export default function LoginPage({ searchParams }: { searchParams: SearchParams
       title="Sign in"
       description="Sign in to report an incident and follow its progress."
       footer={
-        <>
-          New to Soro?{" "}
-          <Link href="/register" className="font-semibold text-brand underline-offset-4 hover:underline">
-            Create an account
-          </Link>
-        </>
+        <div className="flex flex-col gap-2.5 text-center text-xs">
+          <div>
+            New to Soro?{" "}
+            <Link href="/register" className="font-semibold text-brand underline-offset-4 hover:underline">
+              Create an account
+            </Link>
+          </div>
+          <div className="border-t border-border pt-2 text-text-muted">
+            In an emergency?{" "}
+            <Link
+              href="/report/new?mode=guest"
+              className="font-semibold text-brand underline-offset-4 hover:underline"
+            >
+              Report without an account →
+            </Link>
+          </div>
+        </div>
       }
     >
       <Suspense fallback={<FormSkeleton />}>

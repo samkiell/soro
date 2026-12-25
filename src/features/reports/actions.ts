@@ -5,10 +5,31 @@ import { getCurrentUser } from "@/lib/permissions";
 import { toFieldErrors } from "@/lib/validation";
 import { createReportSchema } from "@/lib/validation/report";
 import {
+  createGuestReport,
   createReportForUser,
   updateReportStatusForStudent,
 } from "@/server/services/report-service";
 import type { CreateReportInput, CreateReportResult, ReportStatus } from "@/types";
+
+export async function createGuestReportAction(
+  input: CreateReportInput,
+): Promise<CreateReportResult> {
+  try {
+    const parsed = createReportSchema.safeParse(input);
+    if (!parsed.success) {
+      return {
+        success: false,
+        error: "VALIDATION_ERROR",
+        fieldErrors: toFieldErrors(parsed.error),
+      };
+    }
+
+    return await createGuestReport(parsed.data);
+  } catch (error) {
+    console.error("[reports] createGuestReportAction failed", (error as Error).name);
+    return { success: false, error: "INTERNAL_ERROR" };
+  }
+}
 
 /** Locked contract: see docs/REPORT_API_CONTRACT.md. */
 export async function createReport(
