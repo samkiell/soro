@@ -45,7 +45,8 @@ This page is for the documentation and presentation team (issue #11) and for any
 8. **Review it.** The reporter shows as *Anonymous*. The photo loads only for signed-in authorized users.
 9. **Update the status.** Change it to *In progress* and show the new history entry with the admin's name and time.
 10. **Add an internal note.** Show the "Admins only" label. Explain that notes live in a separate table and are never sent to students.
-11. **Access control (optional).** Sign in as the student and visit `/admin`: the page is not found. Signed out, `/report/new` redirects to sign-in.
+11. **Back to the student (`/dashboard`, then `/report/[id]`).** Sign back in as the student. The dashboard lists their reports with counts by status; opening the report shows its details, photo, and the status history including the admin's *In progress* update. Internal admin notes are not shown.
+12. **Access control (optional).** Sign in as the student and visit `/admin`: the page is not found. Signed out, `/report/new` redirects to sign-in.
 
 ## Known limitations (state these honestly)
 

@@ -5,7 +5,7 @@ SWEP 200 · Group 10 · Obafemi Awolowo University (OAU)
 
 Soro is a campus safety project designed to help students submit incident reports, follow their status, and find emergency contact information in one place. It also provides an administrative workspace for authorized staff to review reports and record progress.
 
-> **Project status:** In development. Sign-in, report submission, emergency information, photo uploads, and admin report management are implemented. The student dashboard and student report-detail pages are still in progress. See [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) for the current feature status.
+> **Project status:** In development. Sign-in, report submission, emergency information, photo uploads, admin report management, the student dashboard (`/dashboard`), and the student report-detail page (`/report/[id]`, with status history) are implemented. See [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) for the current feature status.
 
 ## Why Soro?
 

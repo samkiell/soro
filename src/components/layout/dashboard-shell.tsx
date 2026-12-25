@@ -1,22 +1,17 @@
 "use client";
 
-import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
-  AlertTriangle,
-  ChevronRight,
   ClipboardList,
-  FileText,
   Home,
   LayoutDashboard,
   LogOut,
   Menu,
   PhoneCall,
   Plus,
-  Shield,
-  ShieldAlert,
   User,
   X,
   type LucideIcon,
@@ -51,7 +46,7 @@ const STUDENT_NAV_ITEMS: NavItemDef[] = [
     href: "/dashboard",
     label: "Dashboard",
     icon: LayoutDashboard,
-    match: (path) => path === "/dashboard",
+    match: (path) => path === "/dashboard" || (path.startsWith("/report/") && path !== "/report/new"),
   },
   {
     href: "/report/new",
@@ -138,19 +133,16 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
 
   const displayName = user?.name || (isAdmin ? "Administrator" : "Student");
 
-  // Determine dynamic time-based greeting safely on client
-  const [greeting, setGreeting] = useState("Welcome");
-
-  useEffect(() => {
-    const hour = new Date().getHours();
-    setGreeting(
-      hour < 12
-        ? "Good morning"
-        : hour < 17
-          ? "Good afternoon"
-          : "Good evening"
-    );
-  }, []);
+  // Time-based greeting from the client clock; "Welcome" on the server so
+  // hydration matches, then the real greeting after mount.
+  const greeting = useSyncExternalStore(
+    () => () => {},
+    () => {
+      const hour = new Date().getHours();
+      return hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+    },
+    () => "Welcome",
+  );
 
   return (
     <div

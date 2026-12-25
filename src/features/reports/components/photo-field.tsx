@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type DragEvent } from "react";
-import { Camera, ImagePlus, UploadCloud, X } from "lucide-react";
+import { UploadCloud, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ACCEPTED_PHOTO_TYPES, formatBytes, MAX_PHOTO_BYTES } from "@/lib/storage/image";
 import { cn } from "@/lib/utils";
